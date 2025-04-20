@@ -7,19 +7,17 @@
 getr详细输出内容：  
 ```json
 {
-  "DomainStrategy": 0,
-  "Rule": [
-    {
-      "DomainMatcher": "",
-      "InboundTag": [
-        "api-in"
-      ],
-      "TargetTag": {
-        "Tag": "api"
-      }
-    }
-  ],
-  "_TypedMessage_": "xray.app.router.Config"
+    "_TypedMessage_": "xray.app.router.Config",
+    "rule": [
+        {
+            "TargetTag": {
+                "Tag": "api"
+            },
+            "inboundTag": [
+                "api-in"
+            ]
+        }
+    ]
 }
 ```
 
@@ -64,42 +62,37 @@ routing.json详细内容：
 再次使用getr查询routing配置：  
 ```json
 {
-  "DomainStrategy": 3,
-  "Rule": [
-    {
-      "DomainMatcher": "",
-      "InboundTag": [
-        "api-in"
-      ],
-      "TargetTag": {
-        "Tag": "api"
-      }
-    },
-    {
-      "Domain": [
+    "_TypedMessage_": "xray.app.router.Config",
+    "domainStrategy": "IpOnDemand",
+    "rule": [
         {
-          "Type": 0,
-          "Value": "baidu.com"
-        }
-      ],
-      "DomainMatcher": "",
-      "TargetTag": {
-        "Tag": "adblock"
-      }
-    },
-    {
-      "Domain": [
+            "TargetTag": {
+                "Tag": "api"
+            },
+            "inboundTag": [
+                "api-in"
+            ]
+        },
         {
-          "Type": 0,
-          "Value": "youku.com"
+            "TargetTag": {
+                "Tag": "adblock"
+            },
+            "domain": [
+                {
+                    "value": "baidu.com"
+                }
+            ]
+        },
+        {
+            "TargetTag": {
+                "Tag": "direct"
+            },
+            "domain": [
+                {
+                    "value": "youku.com"
+                }
+            ]
         }
-      ],
-      "DomainMatcher": "",
-      "TargetTag": {
-        "Tag": "direct"
-      }
-    }
-  ],
-  "_TypedMessage_": "xray.app.router.Config"
+    ]
 }
 ```
