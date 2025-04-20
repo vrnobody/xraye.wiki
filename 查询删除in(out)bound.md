@@ -8,42 +8,31 @@ xray-core本来就支持通过命令添加in(out)bounds，所以跳过`adi`, `ad
 因为xray启动的时候会把配置转换成protobuf格式，所以输出结果和config.json格式不同：  
 ```json
 [
-  {
-    "Comment": "",
-    "Expire": 0,
-    "ProxySettings": {
-      "Receiver": [
-        {
-          "Address": {
-            "Address": {
-              "Domain": "serveraddr.com"
-            }
-          },
-          "Port": 16823,
-          "User": [
-            {
-              "Account": {
-                "Id": "29167a1e-b0c6-4719-924c-fd2ac38b4d8e",
-                "SecuritySettings": {
-                  "Type": 2
-                },
-                "TestsEnabled": "",
-                "_TypedMessage_": "xray.proxy.vmess.Account"
-              },
-              "Email": "",
-              "Level": 0
-            }
-          ]
+    {
+        "proxySettings": {
+            "Receiver": [
+                {
+                    "address": "serveraddr.com",
+                    "port": 16823,
+                    "user": [
+                        {
+                            "account": {
+                                "_TypedMessage_": "xray.proxy.vmess.Account",
+                                "id": "29167a1e-b0c6-4719-924c-fd2ac38b4d8e",
+                                "securitySettings": {
+                                    "type": "AUTO"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "_TypedMessage_": "xray.proxy.vmess.outbound.Config"
+        },
+        "senderSettings": {
+            "_TypedMessage_": "xray.app.proxyman.SenderConfig"
         }
-      ],
-      "_TypedMessage_": "xray.proxy.vmess.outbound.Config"
-    },
-    "SenderSettings": {
-      "_TypedMessage_": "xray.app.proxyman.SenderConfig"
-    },
-    "Tag": "",
-    "_TypedMessage_": "xray.core.OutboundHandlerConfig"
-  }
+    }
 ]
 ```
 
