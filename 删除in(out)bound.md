@@ -1,7 +1,4 @@
-xray-core本来就支持通过命令添加in(out)bounds，所以跳过`adi`, `ado`命令。 
-
-#### 查询所有outbounds
-2025-06-06 xray-core添加了查询in(out)bounds功能，这个fork的相关功能已删除。  
+2025-06-06 移除`geti` `geto`查询in(out)bounds功能，因为xray-core已添加相关功能。  
 
 #### 删除所有outbound
 ```bash
