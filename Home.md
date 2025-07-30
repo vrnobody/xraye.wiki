@@ -1,11 +1,9 @@
-这个fork在xray-core的基础上添加了以下api子命令：  
+这个 fork 在 xray-core 的基础上添加修改了以下api子命令：  
 ```bash
-rmi           增加删除tag为空的inbound功能
-rmo           增加删除tag为空的outbound功能
+rmi           增加删除 tag 为空的 inbound 功能
+rmo           增加删除 tag 为空的 outbound 功能
 getr          获取routing配置，以json格式输出
 setr          替换routing配置
-adu           向inbounds添加用户
-rmu           从inbounds删除用户
 ```
 每个命令的详细使用说明请点开右侧相应的wiki项查看。编写wiki时使用的服务端配置如下：  
 ```json
