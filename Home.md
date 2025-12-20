@@ -1,11 +1,16 @@
-这个 fork 在 xray-core 的基础上添加修改了以下api子命令：  
+这个 fork 在 xray-core 的基础上添加以下子命令：  
 ```bash
-rmi           增加删除 tag 为空的 inbound 功能
-rmo           增加删除 tag 为空的 outbound 功能
-getr          获取routing配置，以json格式输出
-setr          替换routing配置
+service   prober      大批量并发测速
+service   latency     对单个配置文件测速
+
+api       rmi         增加删除tag为空的inbound功能
+api       rmo         增加删除tag为空的outbound功能
+api       getr        获取routing配置，以json格式输出
+api       setr        替换routing配置
 ```
-每个命令的详细使用说明请点开右侧相应的wiki项查看。编写wiki时使用的服务端配置如下：  
+每个命令的详细使用说明请点开右侧相应的 wiki 项查看。
+
+api 子命令的服务端配置如下：  
 ```json
 {
     "log": {
