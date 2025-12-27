@@ -1,5 +1,6 @@
 ### latency 子命令
-这个命令比较简单，根据帮助信息填参数就行。需要注意的是，测速时会把 inbound 配置删除，如果 config.json 里面有 routing 配置用到 inbound 就会失败。所以 config.json 最好简单点，比如只有单个 outbound 配置。
+这个命令比较简单，根据帮助信息填参数就行。需要注意的是，测速时默认会把 inbound 配置删除，如果 config.json 里面有 routing 配置用到 inbound 就会失败。  
+添加 `--keep` 参数可以解决这个问题。
 ```bash
 $ ./xray help service latency
 
@@ -16,6 +17,9 @@ Arguments:
 
     --cycle
         Perform n rounds of latency test. Default 1.
+
+    --keep
+        Keep config.json as-is. Default false means to remove inbounds section of config.json.
 
     --explen
         Expected html text length. Default zero means to download the entire web page.
@@ -38,7 +42,7 @@ Examples:
  1. http inbound 会占用系统端口，高并发时容易出现端口冲突。
  2. 测一次就需要启动、关闭 core 一次，浪费大量 CPU 和内存。
 
-prober 服务只需要启动一次，减少资源浪费。他测速时会删除 inbound 配置，避免端口冲突。因此 prober 可以实现高并发测速。使用 100 并发测试 1 万个服务器大概需要 10 分钟。具体时间受测速参数影响较大，仅供参考。
+prober 服务只需要启动一次，减少资源浪费。他测速时可以删除 inbound 配置，避免端口冲突。因此 prober 可以实现高并发测速。使用 100 并发测试 1 万个服务器大概需要 10 分钟。具体时间受测速参数影响较大，仅供参考。
 
 #### 详细过程
  1. prober 向上游服务器 upstream 发送一个 post 请求，获取 config.json 配置。
@@ -71,6 +75,7 @@ upstream 下发测速配置数据格式：
     "msg": "",                     // 想要传递的附加信息
     "shutdown": false,             // 通知 prober 测速结束，可以退出
     "config": "",                  // config.json
+    "keep": false,                 // 保留 inbounds 配置。必需设置为 false 避免端口冲突
     "cycle": 3,                    // 要进行多少次测速
     "userAgent": "",               // 设置 User-Agent 请求头
     "timeout": 10000,              // 设置超时时间（毫秒）
@@ -87,6 +92,7 @@ local SERVER_PASSWORD = "123456"
 
 -- 测速参数
 local options = {
+    ["keep"] = false,
     ["cycle"] = 2,
     ["timeout"] = 10000,
     ["url"] = "https://www.google.com/",
