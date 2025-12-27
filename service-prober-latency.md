@@ -1,6 +1,5 @@
 ### latency 子命令
-这个命令比较简单，根据帮助信息填参数就行。需要注意的是，测速时默认会把 inbound 配置删除，如果 config.json 里面有 routing 配置用到 inbound 就会失败。  
-添加 `--keep` 参数可以解决这个问题。
+这个命令比较简单，根据帮助信息填参数就行。需要注意的是，测速时默认会把 inbound 配置删除，如果 config.json 里面有 routing 配置用到 inbound 就会失败。添加 `--keep` 参数可以解决这个问题。
 ```bash
 $ ./xray help service latency
 
